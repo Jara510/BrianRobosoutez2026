@@ -1,0 +1,15 @@
+from lib import *
+
+drive(500, 100, 100)
+sleep(1)
+stop()
+p = pilot_init(100)
+p.arc(120)
+sleep(2)
+p.brake()
+p.close_pilot()
+drive(-500, 100, 50)
+sleep(1)
+stop()
+print(turn_el(100, -45))
+sleep(5)
