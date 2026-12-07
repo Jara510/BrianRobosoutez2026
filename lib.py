@@ -5,6 +5,7 @@ from brian.motors import MotorPort
 from brian.sensors import SensorPort
 import brian.pilot as pilot
 from time import sleep
+import math
 
 left = motors.EV3LargeMotor(MotorPort.A)
 right = motors.EV3LargeMotor(MotorPort.D)
@@ -32,3 +33,7 @@ def turn_el_speed(speed: int, deg: int) -> motors.EndReason:
 def turn_el_time(time: float, deg: int) -> motors.EndReason:
     """Turns the el by *deg* degrees so that it takes *time* seconds."""
     return el.rotate(-3 * deg, int(3 * deg / time))
+def turn_deg(p: pilot.Pilot, deg: int) -> None:
+    """"""
+    p.turn(0, deg - (deg / 18), turn_rate=80 + abs(deg) / 2)
+    p.hold()
