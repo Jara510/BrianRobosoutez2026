@@ -1,13 +1,13 @@
 from lib import *
 
-"""
+
 p = pilot_init(150)
 gyro.set_zero_point()
 gyro.wait_until_ready()
 gyro.angle()
-p.turn(0, 180)
+p.turn(0, 170)
 p.hold()
-think_angle = p.heading_angle_deg()
+think_angle = 180
 sleep(0.5)
 r_angle = gyro.angle()
 print(r_angle)
@@ -21,10 +21,11 @@ p.arc(500, timeout_ms=0)
 p = pilot_init(150)
 gyro.set_zero_point()
 gyro.wait_until_ready()
-gyro.angle()
+gyro.angle_and_speed()
 p.arc(0, timeout_ms=0)
-while gyro.angle() < 170:
+while gyro.angle_and_speed()[0] < 170:
     sleep(0.01)
 p.brake()
-sleep(.1)
-print(gyro.angle())
+sleep(.3)
+print(gyro.angle_and_speed())
+"""
