@@ -24,7 +24,11 @@ def pilot_init(speed: int) -> pilot.Pilot:
     """Returns an initialized pilot object with default speed set to *speed*."""
     p = pilot.Pilot(left, right, 103, 55, left_motor_reversed=True, right_motor_reversed=True)
     p.set_speed(speed)
+    #p.set_acceleration(speed * 1.5)
     return p
-def turn_el(speed: int, deg: int) -> motors.EndReason:
+def turn_el_speed(speed: int, deg: int) -> motors.EndReason:
     """Turns the el by *deg* degrees at speed *speed*."""
     return el.rotate(-3 * deg, speed, 0)
+def turn_el_time(time: float, deg: int) -> motors.EndReason:
+    """Turns the el by *deg* degrees so that it takes *time* seconds."""
+    return el.rotate(-3 * deg, int(3 * deg / time))
